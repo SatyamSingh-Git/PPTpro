@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# user decks, uploads and exports (created at runtime)
+server/data/
+out/
+*.pptx
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# visual regression scratch (baselines are committed)
+tools/visreg/_prof/
+tools/visreg/work/
+tools/visreg/report.txt
+tools/visreg/*_diff.png
+
+# local tooling
+.claude/
+graphify-out/

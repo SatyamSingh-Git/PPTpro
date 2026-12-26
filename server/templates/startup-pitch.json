@@ -1,0 +1,270 @@
+{
+  "id": "startup-pitch",
+  "name": "Startup pitch",
+  "description": "Raise a round",
+  "theme_key": "midnight",
+  "deck": {
+    "version": 1,
+    "title": "Northwind: Cutting Last-Mile Delivery Costs for Mid-Size Retailers",
+    "subtitle": "AI-powered logistics optimization for sustainable growth",
+    "author": "Team Northwind",
+    "theme_key": "midnight",
+    "brand": null,
+    "slides": [
+      {
+        "archetype": "cover",
+        "content": {
+          "kicker": "Seed Round Pitch Deck",
+          "title": "Northwind: Cutting Last-Mile Delivery Costs for Mid-Size Retailers",
+          "subtitle": "An AI-powered logistics platform that optimizes delivery routes, consolidates shipments, and reduces failed deliveries for retailers operating 100-500 stores, saving them 15-20% on last-mile costs on average.",
+          "footer": "Seed-stage startup seeking $1.2M to expand pilot programs, hire key engineers, and onboard 50 retail chains within two years."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "We Stop the $10B+ Leak in Last-Mile Delivery",
+          "subtitle": "Northwind's AI optimizes routes in real time, cutting costs by 35% for mid-size retailers."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "",
+          "title": "Mid-Size Retailers Are Bleeding $10B+ in Hidden Last-Mile Costs",
+          "diagram": "iceberg",
+          "items": [
+            {
+              "label": "Visible Delivery Fee",
+              "body": "The average cost per package is $4.20, but this is only the surface.",
+              "value": "$4.20"
+            },
+            {
+              "label": "Empty Return Trips & Wait Times",
+              "body": "40% of delivery cost is wasted on empty miles and idle time.",
+              "value": "40%"
+            },
+            {
+              "label": "Manual Routing Overtime",
+              "body": "Dispatchers spend over 2 hours per day manually optimizing routes.",
+              "value": "2+ hrs/day"
+            },
+            {
+              "label": "Missed Delivery Windows",
+              "body": "One in four deliveries fails to meet its time window, costing $15 per reschedule.",
+              "value": "1 in 4"
+            },
+            {
+              "label": "Lack of AI Tools",
+              "body": "Mid-size retailers lack the tailored AI that allows giants like Amazon to absorb these hidden costs.",
+              "value": ""
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "CLOSED-LOOP SYSTEM",
+          "title": "Northwind's AI Engine Dynamically Optimizes Every Route in Real Time",
+          "diagram": "orbit",
+          "items": [
+            {
+              "label": "Sync Orders",
+              "body": "Connects to any OMS (Shopify, Lightspeed, custom APIs) in under a day.",
+              "value": "<24h"
+            },
+            {
+              "label": "Optimize Routes",
+              "body": "Reinforcement learning considers traffic, drivers, package sizes, and time windows; routes built in under 3 seconds.",
+              "value": "<3s"
+            },
+            {
+              "label": "Dispatch & Track",
+              "body": "Driver app provides turn-by-turn navigation; manager dashboard monitors cost-per-route and deviations.",
+              "value": "Live"
+            },
+            {
+              "label": "Learn & Improve",
+              "body": "Every trip feeds back into the model, making routes 20% more efficient within 30 days.",
+              "value": "20%"
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "A $17.5B Mid-Size Opportunity with Less Than 5% AI Penetration",
+          "subtitle": "Early customer wins validate our platform's ROI, capturing share of a massive underserved market."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "chart",
+        "content": {
+          "kicker": "SaaS Opportunity in Last-Mile",
+          "title": "Mid-Size Retailers Will Spend $8B on Delivery Optimization by 2027",
+          "chart": "slope",
+          "left": "Current (2022)",
+          "right": "Projected (2027)",
+          "series": [
+            {
+              "name": "Software (SaaS)",
+              "start": 0.3,
+              "end": 4.4
+            },
+            {
+              "name": "Manual/Legacy",
+              "start": 17.2,
+              "end": 13.1
+            }
+          ],
+          "caption": "Source: Logistics Council 2023 estimates. Software spend grows from 1.7% to 25% of the $17.5B last-mile TAM."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "kpi",
+        "content": {
+          "kicker": "Early Wins",
+          "title": "We've Already Cut Costs 18% Across 3 Pilot Retailers",
+          "items": [
+            {
+              "value": "19%",
+              "label": "Cost per stop reduction (Pilot 1 - Apparel)",
+              "delta": "-19%",
+              "up": false
+            },
+            {
+              "value": "94%",
+              "label": "On-time delivery rate (Pilot 2 - Pharmacy)",
+              "delta": "+16 ppts",
+              "up": true
+            },
+            {
+              "value": "72",
+              "label": "Customer NPS (vs. industry avg 45)",
+              "delta": "+27",
+              "up": true
+            }
+          ],
+          "caption": "Across three distinct retail verticals - apparel, pharmacy, and grocery - Northwind delivered consistent cost savings and operational gains, with cost per stop cut 19%, on-time delivery improved to 94%, and customer NPS reaching 72, far above the industry average of 45."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "03",
+          "title": "Sustainable Revenue Model, Experienced Team, and Clear Roadmap Driving a $1.2M Seed Ask",
+          "subtitle": "We generate recurring annual revenue of $15k-$50k ACV through a per-route SaaS fee plus usage-based optimization, and this seed funding will scale our product and go-to-market to capture mid-size retailers."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "comparison",
+        "content": {
+          "kicker": "Cost & Speed Advantage",
+          "title": "Northwind vs. Incumbents: Better Fit, Lower Cost, Faster ROI",
+          "columns": [
+            "",
+            "Northwind",
+            "Consumer-Grade\n(Onfleet/Route4Me)",
+            "Enterprise\n(Trimble/Descartes)"
+          ],
+          "highlight": 1,
+          "rows": [
+            [
+              "Cost per Driver",
+              "Northwind charges $0 per driver and $0.15 per route, with AI reducing routes over time.",
+              "Consumer platforms charge about $200 per driver with no learning engine.",
+              "Enterprise suites require high upfront fees and carriers take 25%+ margin."
+            ],
+            [
+              "Deployment Time",
+              "Northwind goes live in 2 days with full historical data integration.",
+              "Consumer tools offer quick setup but lack adaptive learning or retail optimization.",
+              "Legacy systems require 6-month implementations with heavy IT requirements."
+            ],
+            [
+              "AI & Learning",
+              "Northwind uses closed-loop ML trained on retail delivery patterns to continuously improve.",
+              "Consumer tools use rule-based routing with no automated learning from data.",
+              "Enterprise systems use generic optimization algorithms not tailored to retail."
+            ],
+            [
+              "Business Model",
+              "Northwind offers SaaS with usage-based pricing that scales with routes, not drivers.",
+              "Consumer tools use per-driver subscriptions that penalize scaling fleets.",
+              "Enterprise requires large upfront contracts or margin-based carrier fees like Amazon, with no transparency."
+            ]
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "timeline",
+        "content": {
+          "kicker": "Execution Plan",
+          "title": "Experienced Operators + Clear 18-Month Roadmap",
+          "events": [
+            {
+              "date": "2024",
+              "title": "Team Assembled",
+              "body": "Our founding team combines 10 years of UPS logistics, ML from Uber Freight, and retail operations leadership from PetSmart."
+            },
+            {
+              "date": "Q1 2025",
+              "title": "Platform Integrations & Sales",
+              "body": "Complete Shopify and Lightspeed integrations and hire 3 sales reps to drive early customer acquisition."
+            },
+            {
+              "date": "Q2 2025",
+              "title": "Driver App v2 & First Customers",
+              "body": "Launch driver app v2 with on-demand rerouting and secure 10 paid customers validating product-market fit."
+            },
+            {
+              "date": "Q3 2025",
+              "title": "3PL Partnerships & $500K ARR",
+              "body": "Establish 3PL partnerships and reach $500K annual recurring revenue through expanded operations."
+            },
+            {
+              "date": "Q4 2025",
+              "title": "Multi-Warehouse & Series A",
+              "body": "Deploy multi-warehouse optimization and be fully prepared for Series A fundraising."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "cta",
+        "content": {
+          "kicker": "Investment Opportunity",
+          "title": "Join Us in Redefining Last-Mile Delivery",
+          "subtitle": "We are seeking a flexible $1.2M seed round (note or equity) to deploy $400K on product engineering, $500K on sales and marketing, and $300K on operations, with six months of runway remaining and a target close by summer 2025.",
+          "button": "Schedule a Demo & Review Pilot Data"
+        },
+        "notes": "",
+        "design": {}
+      }
+    ]
+  }
+}

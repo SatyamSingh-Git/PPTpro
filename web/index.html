@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeckForge — AI deck studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%237c5cff'/><rect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='white' stroke-width='2.6'/></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+  tailwind.config = {
+    darkMode: "class",
+    theme: { extend: {
+      colors: {
+        "background":"#051424","surface":"#051424","surface-dim":"#051424","surface-bright":"#2c3a4c",
+        "surface-container-lowest":"#010f1f","surface-container-low":"#0d1c2d","surface-container":"#122131",
+        "surface-container-high":"#1c2b3c","surface-container-highest":"#273647","surface-variant":"#273647",
+        "on-surface":"#d4e4fa","on-surface-variant":"#c9c4d8","on-background":"#d4e4fa",
+        "outline":"#938ea1","outline-variant":"#484555",
+        "primary":"#cabeff","on-primary":"#31009a","primary-container":"#947dff","on-primary-container":"#2a0088","inverse-primary":"#603ce2",
+        "secondary":"#5de6ff","on-secondary":"#00363e","secondary-container":"#00cbe6","on-secondary-container":"#00515d",
+        "tertiary":"#c8c5cd","tertiary-container":"#929097",
+        "error":"#ffb4ab","on-error":"#690005","error-container":"#93000a","on-error-container":"#ffdad6"
+      },
+      borderRadius:{ "DEFAULT":"0.5rem","sm":"0.25rem","lg":"0.75rem","xl":"1rem","full":"9999px" },
+      spacing:{ "unit":"8px","rail-width":"72px","panel-width":"320px","gutter":"24px","margin-mobile":"16px","margin-desktop":"32px" },
+      fontFamily:{ sans:["Inter","sans-serif"] },
+      fontSize:{
+        "display-lg":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}],
+        "headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],
+        "title-lg":["18px",{lineHeight:"24px",fontWeight:"600"}],
+        "body-md":["14px",{lineHeight:"20px",fontWeight:"400"}],
+        "label-sm":["12px",{lineHeight:"16px",letterSpacing:"0.05em",fontWeight:"500"}]
+      }
+    }}
+  }
+</script>
+<style>
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+    user-select:none;flex:none}
+  .material-symbols-outlined.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+  .ambient{background-image:radial-gradient(rgba(202,190,255,.05) 1px,transparent 1px);background-size:24px 24px}
+  .glow{box-shadow:0 0 20px rgba(124,92,255,.18)}
+  .focus-cyan:focus{outline:none;box-shadow:inset 0 -2px 0 0 #5de6ff}
+</style>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="bg-background text-on-surface antialiased">
+
+<!-- ════════════════════════════ HOME SCREEN ════════════════════════════ -->
+<div id="screen-home" class="min-h-screen flex flex-col">
+  <header class="h-[56px] shrink-0 bg-surface-container-highest border-b border-outline-variant flex items-center justify-between px-margin-desktop sticky top-0 z-40">
+    <h1 class="text-headline-md font-bold text-primary flex items-center gap-2.5">
+      <span class="material-symbols-outlined fill text-primary">deployed_code</span> DeckForge
+      <span id="homeEngineBadge" class="bg-surface-container-lowest text-secondary text-[11px] font-medium px-2 py-1 rounded-sm border border-secondary/30 uppercase tracking-wider">…</span>
+    </h1>
+    <div class="flex items-center gap-2">
+      <button id="homeBtnSettings" title="Engine & settings" class="hover:bg-surface-variant transition-colors p-2 rounded-full text-on-surface-variant hover:text-primary">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+      <div class="w-8 h-8 rounded-full bg-surface-variant border border-outline-variant flex items-center justify-center text-on-surface-variant ml-1">
+        <span class="material-symbols-outlined text-[20px]">person</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop">
+    <!-- Hero -->
+    <section class="max-w-4xl mx-auto mb-12">
+      <div class="bg-surface-container p-6 rounded-xl border border-outline-variant/40 shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -z-10 translate-x-1/2 -translate-y-1/2"></div>
+        <h2 class="text-title-lg font-semibold mb-4 flex items-center gap-2 text-on-surface">
+          <span class="material-symbols-outlined text-secondary">auto_awesome</span> Create a new deck
+        </h2>
+        <textarea id="homePrompt" rows="3" class="w-full bg-surface-container-high text-on-surface text-body-md p-4 rounded-lg border-none focus-cyan resize-none placeholder-on-surface-variant/50 mb-4"
+          placeholder="Describe your deck… e.g. A Series-A pitch for an AI analytics platform, for investors."></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="homeAudience" title="Audience" class="bg-surface-container-high text-on-surface text-label-sm py-2 px-3 rounded border-none focus-cyan cursor-pointer">
+              <option value="general">Audience: General</option>
+              <option value="executive">Audience: Executive</option>
+              <option value="investor">Audience: Investor</option>
+              <option value="sales">Audience: Sales</option>
+              <option value="technical">Audience: Technical</option>
+            </select>
+            <select id="homeDetail" title="Detail per slide" class="bg-surface-container-high text-on-surface text-label-sm py-2 px-3 rounded border-none focus-cyan cursor-pointer">
+              <option value="medium">Detail: Standard</option>
+              <option value="less">Detail: Concise</option>
+              <option value="detailed">Detail: Comprehensive</option>
+            </select>
+            <input id="homeSlides" type="number" min="0" max="40" placeholder="Slides: auto" title="How many slides? Blank = auto"
+              class="w-[120px] bg-surface-container-high text-on-surface text-label-sm py-2 px-3 rounded border-none focus-cyan">
+            <button id="homeResearchBtn" type="button" title="Ground the deck in web research and cite sources"
+              class="ai-scope" aria-pressed="false">
+              <span class="material-symbols-outlined text-[16px]">travel_explore</span>
+              <span id="homeResearchLabel">Research the web</span>
+            </button>
+            <label class="flex items-center gap-1.5 text-label-sm text-on-surface-variant cursor-pointer select-none"
+              title="See and edit the content of every slide before the deck is written (uncheck to generate in one shot)">
+              <input id="homeOutlineFirst" type="checkbox" class="accent-primary" checked>
+              <span>Review content first</span>
+            </label>
+          </div>
+          <button id="homeBtnGenerate" class="btn primary text-title-lg px-6 py-2.5 ml-auto">
+            <span class="material-symbols-outlined">auto_awesome</span> Generate
+          </button>
+        </div>
+        <!-- optional source URLs (shown when Research is on) -->
+        <div id="homeSourcesWrap" class="hidden mt-3">
+          <textarea id="homeSources" rows="2" class="w-full bg-surface-container-high text-on-surface text-body-sm p-3 rounded-lg border-none focus-cyan resize-none placeholder-on-surface-variant/50"
+            placeholder="Optional: paste source URLs (one per line). Leave blank to auto-search the web."></textarea>
+          <label id="homeAgenticWrap" class="flex items-center gap-2 mt-2 text-label-sm text-on-surface-variant cursor-pointer select-none">
+            <input id="homeAgentic" type="checkbox" class="accent-primary">
+            <span class="material-symbols-outlined text-[15px]">neurology</span>
+            <span>Deep mode — let the AI search &amp; read sources itself (slower, uses more AI calls)</span>
+          </label>
+          <div class="flex items-center gap-3 mt-2">
+            <button id="homeGenWeb" type="button" class="btn primary sm">
+              <span class="material-symbols-outlined text-[16px]">travel_explore</span> Generate from web
+            </button>
+            <span id="homeFindStatus" class="text-label-sm text-on-surface-variant"></span>
+          </div>
+          <div id="homeSourcesList" class="hidden mt-2 flex flex-col gap-1"></div>
+          <div id="homeResearchHint" class="text-label-sm text-on-surface-variant mt-1"></div>
+        </div>
+        <!-- staged progress (hidden until generating) -->
+        <div id="homeProgress" class="mt-4 hidden"></div>
+      </div>
+      <!-- Secondary create row -->
+      <div class="flex flex-wrap gap-3 mt-6">
+        <button id="homeBtnBlank" class="btn subtle rounded-full"><span class="material-symbols-outlined text-[16px]">add</span> Blank deck</button>
+        <button id="homeBtnImportPptx" class="btn subtle rounded-full"><span class="material-symbols-outlined text-[16px]">upload_file</span> Import PPTX</button>
+        <button id="homeBtnImportUrl" class="btn subtle rounded-full"><span class="material-symbols-outlined text-[16px]">link</span> From URL</button>
+        <button id="homeBtnImportText" class="btn subtle rounded-full"><span class="material-symbols-outlined text-[16px]">subject</span> From text</button>
+        <button id="homeBtnFromAnything" class="btn subtle rounded-full" title="Paste a URL, job posting, README or any document — the AI detects what it is and builds a cited deck of it">
+          <span class="material-symbols-outlined text-[16px]">auto_awesome_mosaic</span> AI: deck from anything</button>
+        <button id="homeBtnMakeTemplate" class="btn subtle rounded-full" title="Upload a .pptx → a reusable, on-brand template you can apply to any new topic (editable output)">
+          <span class="material-symbols-outlined text-[16px]">dashboard_customize</span> Template from a deck</button>
+      </div>
+    </section>
+
+    <!-- Templates from your decks (AI-extracted) -->
+    <section id="homeMyTemplatesSection" class="max-w-[1400px] mx-auto mb-10 hidden">
+      <h2 class="text-headline-md text-on-surface mb-6">Templates from your decks</h2>
+      <div id="homeMyTemplateGrid" class="deck-grid"></div>
+    </section>
+
+    <!-- Starter templates -->
+    <section id="homeTemplatesSection" class="max-w-[1400px] mx-auto mb-10 hidden">
+      <h2 class="text-headline-md text-on-surface mb-6">Start from a template</h2>
+      <div id="homeTemplateGrid" class="deck-grid"></div>
+    </section>
+
+    <!-- Library -->
+    <section class="max-w-[1400px] mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-headline-md text-on-surface">Your decks</h2>
+        <button id="homeBtnRefresh" title="Refresh" class="p-2 rounded-md hover:bg-surface-container text-on-surface-variant transition-colors">
+          <span class="material-symbols-outlined">refresh</span>
+        </button>
+      </div>
+      <div id="homeDeckGrid" class="deck-grid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ════════════════════════════ EDITOR SCREEN ══════════════════════════ -->
+<div id="screen-editor" class="hidden h-screen w-screen overflow-hidden flex flex-col">
+  <!-- Top bar -->
+  <header class="h-[52px] shrink-0 bg-surface-container-highest border-b border-outline-variant flex items-center justify-between px-4 z-40">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="edBtnHome" title="Back to home" class="text-on-surface-variant hover:text-primary transition-colors flex items-center p-1.5 rounded-lg hover:bg-surface-variant">
+        <span class="material-symbols-outlined">home</span>
+      </button>
+      <div class="h-5 w-px bg-outline-variant"></div>
+      <button id="edUndo" title="Undo (Ctrl+Z)" class="topicon" disabled>
+        <span class="material-symbols-outlined">undo</span>
+      </button>
+      <button id="edRedo" title="Redo (Ctrl+Shift+Z)" class="topicon" disabled>
+        <span class="material-symbols-outlined">redo</span>
+      </button>
+      <div class="h-5 w-px bg-outline-variant"></div>
+      <div class="flex items-center gap-2 min-w-0">
+        <input id="edTitle" class="bg-transparent border-none text-title-lg text-on-surface font-semibold focus:outline-none focus:bg-surface-variant rounded px-2 py-1 min-w-[120px] max-w-[42vw]" spellcheck="false" placeholder="Untitled deck">
+        <span id="edSaveStatus" class="text-label-sm text-on-surface-variant flex items-center gap-1 shrink-0">
+          <span class="material-symbols-outlined text-[15px]">cloud_done</span> Saved
+        </span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="edEngineBadge" title="Generation engine" class="hidden md:flex bg-surface-container-lowest text-secondary text-[11px] font-medium px-2.5 py-1 rounded-full border border-secondary/30 uppercase tracking-wider items-center gap-1"></span>
+      <button id="edBtnSettings" title="Engine & settings" class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-variant">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+      <div class="relative">
+        <button id="edBtnResize" class="btn" title="Resize the deck into another format (16:9, 4:3, square, story)"><span class="material-symbols-outlined text-[18px]">aspect_ratio</span> <span id="edResizeLabel">16:9</span> <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span></button>
+        <div id="resizeMenu" class="menu"></div>
+      </div>
+      <div class="relative">
+        <button id="edBtnExportMenu" class="btn"><span class="material-symbols-outlined text-[18px]">ios_share</span> Share / Export <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span></button>
+        <div id="exportMenu" class="menu">
+          <button data-act="copylink"><span class="material-symbols-outlined">link</span> Copy deck link</button>
+          <div class="menu-sep"></div>
+          <button data-act="pptx"><span class="material-symbols-outlined">slideshow</span> PowerPoint (.pptx)</button>
+          <button data-act="pdf"><span class="material-symbols-outlined">picture_as_pdf</span> PDF document</button>
+          <button data-act="html"><span class="material-symbols-outlined">html</span> Web page (.html)</button>
+          <button data-act="microsite"><span class="material-symbols-outlined">public</span> Interactive microsite (.html)</button>
+        </div>
+      </div>
+      <button id="edBtnPresent" class="btn primary"><span class="material-symbols-outlined text-[18px]">play_arrow</span> Present</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Left rail -->
+    <nav class="bg-surface-container-lowest border-r border-outline-variant w-rail-width shrink-0 flex flex-col items-center py-3 z-30">
+      <div class="flex flex-col gap-1.5 w-full px-2" id="railTools">
+        <button class="rail-btn" data-tool="slides"><span class="material-symbols-outlined">layers</span><span class="text-[10px] mt-0.5">Slides</span></button>
+        <button class="rail-btn" data-tool="ai"><span class="material-symbols-outlined">auto_awesome</span><span class="text-[10px] mt-0.5">AI</span></button>
+        <button class="rail-btn" data-tool="design"><span class="material-symbols-outlined">palette</span><span class="text-[10px] mt-0.5">Design</span></button>
+        <button class="rail-btn" data-tool="media"><span class="material-symbols-outlined">image</span><span class="text-[10px] mt-0.5">Media</span></button>
+        <button class="rail-btn" data-tool="data"><span class="material-symbols-outlined">database</span><span class="text-[10px] mt-0.5">Data</span></button>
+        <button class="rail-btn" data-tool="review"><span class="material-symbols-outlined">rate_review</span><span class="text-[10px] mt-0.5">Review</span></button>
+      </div>
+      <div class="mt-auto w-full px-2">
+        <button id="edBtnHelp" class="rail-btn"><span class="material-symbols-outlined">help</span><span class="text-[10px] mt-0.5">Help</span></button>
+      </div>
+    </nav>
+
+    <!-- Sliding tool panel -->
+    <aside id="toolPanel" class="hidden w-panel-width shrink-0 bg-surface-container border-r border-outline-variant flex flex-col overflow-hidden z-20">
+      <div class="h-12 shrink-0 border-b border-outline-variant flex items-center justify-between px-4 bg-surface-container-low">
+        <h2 id="toolPanelTitle" class="text-title-lg text-on-surface flex items-center gap-2"></h2>
+        <button id="toolPanelClose" class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-variant"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div id="toolPanelBody" class="flex-1 overflow-y-auto p-4 panel-scroll"></div>
+    </aside>
+
+    <!-- Center stage -->
+    <main class="flex-1 flex flex-col relative bg-surface-dim ambient overflow-hidden min-w-0">
+      <!-- canvas + per-slide AI command bar grouped; slide grows to fill height (no letterbox) -->
+      <div class="flex-1 min-h-0 flex flex-col gap-3 px-6 md:px-8 pt-3 pb-1 overflow-hidden">
+        <div class="flex-1 min-h-0 flex items-center justify-center">
+          <div id="slideCard" class="w-full max-w-[1180px] max-h-full aspect-video bg-white rounded-xl shadow-2xl ring-1 ring-primary/15 overflow-hidden relative">
+            <iframe id="canvasFrame" class="canvas-frame" title="slide preview"></iframe>
+          </div>
+        </div>
+        <!-- non-blocking progress (shown just below the slide during AI work; no blur) -->
+        <div id="edProgress" class="hidden shrink-0 w-full max-w-[880px] mx-auto"></div>
+        <!-- keep / undo review bar (shown just below the slide after a per-slide Fix) -->
+        <div id="edFixBar" class="hidden shrink-0 w-full max-w-[880px] mx-auto"></div>
+        <!-- degraded-generation notice (AI failed → deterministic fallback) -->
+        <div id="edNotice" class="hidden shrink-0 w-full max-w-[880px] mx-auto"></div>
+        <!-- Per-slide AI editor — applies ONLY to the current slide -->
+        <form id="slideAiForm" class="w-full max-w-[880px] mx-auto shrink-0">
+          <div class="flex items-center gap-2 bg-surface-container-high border border-outline-variant rounded-full pl-3 pr-2 py-1.5 shadow-lg focus-within:border-secondary transition-colors">
+            <span class="material-symbols-outlined text-secondary text-[20px] shrink-0">auto_awesome</span>
+            <button type="button" id="slideScopeBtn" class="ai-scope shrink-0" title="Choose which slides this command applies to">
+              <span id="slideScopeLabel">This slide</span>
+              <span class="material-symbols-outlined text-[16px]">arrow_drop_down</span>
+            </button>
+            <span class="w-px h-5 bg-outline-variant shrink-0"></span>
+            <input id="slideAiInput" type="text" autocomplete="off" spellcheck="false"
+              class="flex-1 min-w-0 bg-transparent border-none outline-none text-on-surface text-body-md placeholder-on-surface-variant/55"
+              placeholder="Edit with AI — “make it punchier”, “make the heading yellow”, “add a circular gradient”, “more professional”…">
+            <button id="slideAiSend" type="submit" class="btn primary rounded-full px-4 py-1.5 shrink-0">
+              <span class="material-symbols-outlined text-[18px]">auto_fix_high</span> Edit
+            </button>
+          </div>
+        </form>
+      </div>
+      <!-- slide toolbar (in-flow pill) -->
+      <div class="shrink-0 flex justify-center pb-2.5">
+        <div class="bg-surface-container-high border border-outline-variant rounded-full px-2 py-2 flex items-center gap-1 shadow-2xl">
+          <div class="flex items-center gap-1 bg-surface-container px-1.5 py-1 rounded-full border border-outline-variant/50">
+            <button id="edPrev" title="Previous slide (←)" class="tb-btn"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+            <span id="edSlidePos" class="text-label-sm text-on-surface px-2 font-medium tabular-nums">— / —</span>
+            <button id="edNext" title="Next slide (→)" class="tb-btn"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+          </div>
+          <div class="w-px h-6 bg-outline-variant mx-1.5"></div>
+          <button id="edAddSlide" class="px-3 py-2 bg-primary/10 text-primary hover:bg-primary/20 rounded-full text-label-sm font-bold flex items-center gap-1.5 transition-colors border border-primary/20">
+            <span class="material-symbols-outlined text-[18px]">add</span> Slide
+          </button>
+          <button id="edFixSlide" class="tb-fix hidden" title="Fix this slide's quality issues">
+            <span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+            <span>Fix slide</span>
+            <span id="edFixBadge" class="tb-fix-badge">0</span>
+          </button>
+          <div class="w-px h-6 bg-outline-variant mx-1.5"></div>
+          <button id="edLayout" title="Change layout (archetype)" class="tb-btn"><span class="material-symbols-outlined text-[20px]">grid_view</span></button>
+          <button id="edDup" title="Duplicate slide" class="tb-btn"><span class="material-symbols-outlined text-[20px]">content_copy</span></button>
+          <button id="edDel" title="Delete slide" class="tb-btn tb-danger"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+        </div>
+      </div>
+      <!-- filmstrip -->
+      <div class="shrink-0 bg-surface-container-low border-t border-outline-variant flex items-stretch">
+        <button id="edFilmToggle" title="Toggle filmstrip" class="px-2 text-on-surface-variant hover:text-on-surface border-r border-outline-variant flex items-center">
+          <span class="material-symbols-outlined text-[20px]">expand_more</span>
+        </button>
+        <div id="filmstrip" class="filmstrip flex-1"></div>
+      </div>
+      <!-- Coach report overlay (covers the stage; closes back to the slides) -->
+      <div id="coachOverlay" class="hidden absolute inset-0 z-30 bg-surface-dim/95 backdrop-blur-sm flex flex-col fade-in">
+        <div class="h-12 shrink-0 border-b border-outline-variant flex items-center justify-between px-4 bg-surface-container-low">
+          <span id="coachOverlayTitle" class="text-title-lg text-on-surface flex items-center gap-2"></span>
+          <div class="flex items-center gap-2">
+            <div class="relative">
+              <button id="coachExportBtn" class="btn sm"><span class="material-symbols-outlined text-[18px]">download</span> Export <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span></button>
+              <div id="coachExportMenu" class="menu">
+                <button data-fmt="docx"><span class="material-symbols-outlined">description</span> Word document (.docx)</button>
+                <button data-fmt="pdf"><span class="material-symbols-outlined">picture_as_pdf</span> PDF (print)</button>
+              </div>
+            </div>
+            <button id="coachOverlayClose" title="Back to slides" class="w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex-1 overflow-y-auto p-6"><div id="coachOverlayInner" class="max-w-3xl mx-auto"></div></div>
+      </div>
+    </main>
+
+    <!-- Right inspector -->
+    <aside id="inspector" class="w-[330px] shrink-0 bg-surface-container border-l border-outline-variant flex flex-col z-20">
+      <div class="h-12 shrink-0 border-b border-outline-variant flex items-center justify-between px-4 bg-surface-container-low">
+        <span class="text-title-lg text-on-surface">Properties</span>
+        <span id="inspArch" class="text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded border border-secondary/20"></span>
+      </div>
+      <div id="inspectorBody" class="flex-1 overflow-y-auto p-4 inspector-body"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- ════════════════════════════ PRESENT SCREEN ═════════════════════════ -->
+<div id="screen-present" class="hidden fixed inset-0 z-[8000] bg-surface-container-lowest flex flex-col">
+  <main class="flex-1 relative flex items-center justify-center p-4 overflow-hidden">
+    <div class="w-full h-full max-w-[1600px] aspect-video mx-auto rounded-xl overflow-hidden shadow-2xl relative">
+      <iframe id="presentFrame" class="present-frame" title="presentation"></iframe>
+    </div>
+    <div id="presentNotes" class="present-notes">
+      <div class="pn-h"><span class="material-symbols-outlined text-[16px]">speaker_notes</span> Speaker notes</div>
+      <div id="presentNotesBody"></div>
+    </div>
+  </main>
+  <div class="h-16 shrink-0 bg-surface-container-highest border-t border-outline-variant flex items-center justify-between px-margin-desktop z-10">
+    <div class="flex items-center gap-3 w-1/3">
+      <span class="material-symbols-outlined text-on-surface-variant">timer</span>
+      <span id="presentTimer" class="text-title-lg text-on-surface font-mono tracking-wider">00:00</span>
+    </div>
+    <div class="flex items-center justify-center gap-6 w-1/3">
+      <button id="presentPrev" class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-variant rounded-full transition-all"><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
+      <div class="flex flex-col items-center">
+        <span class="text-body-md text-on-surface font-medium"><span id="presentPos">1 / 1</span></span>
+        <div class="w-24 h-1 bg-surface-container-lowest rounded-full mt-1 overflow-hidden"><div id="presentProgress" class="h-full bg-primary rounded-full" style="width:0%"></div></div>
+      </div>
+      <button id="presentNext" class="p-2 text-primary hover:text-primary-container hover:bg-primary-container/20 rounded-full transition-all glow"><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+    </div>
+    <div class="flex items-center justify-end gap-3 w-1/3">
+      <button id="btnPresentNotes" class="flex items-center gap-2 px-4 py-2 bg-surface-variant text-on-surface rounded-lg text-label-sm hover:bg-surface-bright transition-colors">
+        <span class="material-symbols-outlined text-lg">speaker_notes</span> Notes
+      </button>
+      <div class="w-px h-6 bg-outline-variant"></div>
+      <button id="btnPresentExit" class="flex items-center gap-2 text-error hover:text-on-error-container transition-colors text-label-sm uppercase tracking-wider">
+        <span class="material-symbols-outlined text-lg">close</span> Exit
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- toast + modal host + hidden file input -->
+<div id="toast" class="toast"></div>
+<div id="modalHost"></div>
+<input type="file" id="pptxFile" accept=".pptx" hidden>
+<input type="file" id="tmplPptxFile" accept=".pptx" hidden>
+<input type="file" id="csvFile" accept=".csv,.txt" hidden>
+
+<style>
+  /* rail + toolbar buttons (depend on tokens, kept inline to co-locate with markup) */
+  .rail-btn{width:100%;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:11px 0;color:#c9c4d8;background:transparent;border:none;border-left:4px solid transparent;cursor:pointer;transition:.13s}
+  .rail-btn:hover{background:#1c2b3c;color:#d4e4fa}
+  .rail-btn.active{color:#cabeff;background:#1c2b3c;border-left-color:#cabeff;box-shadow:0 0 20px rgba(124,92,255,.18)}
+  .rail-btn .material-symbols-outlined{font-size:24px}
+  .tb-btn{padding:8px;border-radius:999px;border:none;background:transparent;color:#c9c4d8;cursor:pointer;display:flex;align-items:center;transition:.12s}
+  .tb-btn:hover{color:#d4e4fa;background:#273647}
+  .tb-danger:hover{color:#ffb4ab;background:rgba(147,0,10,.25)}
+  /* per-slide Fix button — amber, only shown when the current slide has issues */
+  .tb-fix{padding:8px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;
+    font-size:.8rem;font-weight:700;color:#ffd9a0;background:rgba(245,165,36,.14);
+    border:1px solid rgba(245,165,36,.45);transition:.12s}
+  .tb-fix:hover{background:rgba(245,165,36,.24);color:#ffe6c2}
+  .tb-fix.busy{opacity:.6;pointer-events:none}
+  .tb-fix-badge{min-width:18px;height:18px;padding:0 5px;border-radius:999px;display:inline-flex;
+    align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:#1a1205;background:#f5a524}
+  /* keep / undo review bar after a Fix */
+  .fixbar{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;
+    background:#11261c;border:1px solid rgba(22,199,132,.45);color:#bff3d8;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+  .fixbar.none{background:#1c2230;border-color:#33405a;color:#c9c4d8}
+  .fixbar .fb-ic{color:#16c784;font-size:20px}
+  .fixbar.none .fb-ic{color:#8aa0c0}
+  .fixbar .fb-txt{flex:1;min-width:0;font-size:.82rem;line-height:1.3}
+  .fixbar .fb-txt b{color:#eafff4}
+  .fixbar.none .fb-txt b{color:#e7ecf5}
+  .fixbar .fb-delta{font-weight:800;color:#16c784;white-space:nowrap}
+  .fixbar button{border:none;cursor:pointer;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.78rem;transition:.12s}
+  .fb-keep{background:#16c784;color:#06150e}
+  .fb-keep:hover{background:#1ed694}
+  .fb-undo{background:transparent;color:#c9c4d8;border:1px solid #44516b!important}
+  .fb-undo:hover{background:#273647;color:#e7ecf5}
+</style>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

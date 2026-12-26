@@ -1,0 +1,281 @@
+{
+  "id": "qbr",
+  "name": "Quarterly business review",
+  "description": "Report to leadership",
+  "theme_key": "consultant",
+  "deck": {
+    "version": 1,
+    "title": "Q3 2024 Quarterly Business Review",
+    "subtitle": "Driving Growth & Retention in a Competitive Market",
+    "author": "Your Name",
+    "theme_key": "consultant",
+    "brand": null,
+    "slides": [
+      {
+        "archetype": "cover",
+        "content": {
+          "kicker": "Q3 2024 Quarterly Business Review",
+          "title": "Navigating Growth and Retention",
+          "subtitle": "Revenue exceeded quarterly targets driven by enterprise renewals and upsells, product adoption reached new highs with the launch of the analytics module, and customer health improved across NPS and retention metrics.",
+          "footer": "For the period ending September 30, 2024"
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "Revenue Up 18% YoY, Net Retention Slips to 97%",
+          "subtitle": "ARR hit $24M (up from $20.3M YoY) but net new ARR stayed flat at $1.8M; revenue beat plan by 3% to $6.1M, yet gross margin fell to 72% on cloud cost overruns, and net retention dropped from 102% in Q2 to 97% due to 3 enterprise downgrades and 5 SMB churns."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "kpi",
+        "content": {
+          "kicker": "Q3 2024",
+          "title": "Revenue Beat, but Efficiency and Retention Lag",
+          "items": [
+            {
+              "value": "18%",
+              "label": "ARR Growth (YoY)",
+              "delta": "+1pp vs target 17%",
+              "up": true
+            },
+            {
+              "value": "97%",
+              "label": "Net Revenue Retention",
+              "delta": "First time below 100% in 8 quarters",
+              "up": false
+            },
+            {
+              "value": "14 months",
+              "label": "CAC Payback",
+              "delta": "Improved from 16 months in Q2",
+              "up": true
+            }
+          ],
+          "caption": "Revenue beat target by 1pp, but NRR dipped as two enterprise accounts reduced seats by 40%; CAC payback improved by 2 months due to S&M cuts, though pipeline generation fell 9% MoM in August."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "funnel",
+        "content": {
+          "kicker": "Q3 2024 Sales Funnel",
+          "title": "Sales Funnel Conversion Dropped at MQL->SQL Stage - Lead Quality Needs Fixing",
+          "stages": [
+            {
+              "label": "Marketing Qualified Leads",
+              "value": "10k",
+              "caption": "Inbound lead volume grew 15% vs Q2 but scoring model failed to filter low-intent trials."
+            },
+            {
+              "label": "Sales Qualified Leads",
+              "value": "1.7k",
+              "caption": "MQL to SQL conversion fell from 22% to 17% due to poor lead quality."
+            },
+            {
+              "label": "Opportunities",
+              "value": "765",
+              "caption": "SQL to Opportunity conversion held flat at 45%, showing no downstream improvement."
+            },
+            {
+              "label": "Closed Won",
+              "value": "214",
+              "caption": "Opportunity to Closed Won slipped to 28% from 32% as mid-market negotiations elongated by 11 days."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "AI Feature Lifts Engagement, Yet Support Delays and Integration Challenges Lower Satisfaction Scores",
+          "subtitle": "Launch of AI recommendation engine in August drove a 12% increase in daily active users, but integration issues with a Salesforce update affected 200+ accounts, dropping customer health from 82 to 76, and a support response time increase from 4 to 6 hours in September reduced NPS from 48 to 42."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Product Roadmap Q3 2024",
+          "title": "AI Feature Delivered, but Two Major Milestones Missed",
+          "diagram": "road",
+          "items": [
+            {
+              "label": "July",
+              "body": "AI recommendation engine launched on time, driving 12% DAU lift and 8% increase in time-in-app for enterprise customers.",
+              "value": "12%/8%"
+            },
+            {
+              "label": "August",
+              "body": "API v2 beta missed by 3 weeks due to unplanned database migration; now in internal testing.",
+              "value": "3 weeks late"
+            },
+            {
+              "label": "September",
+              "body": "Self-serve onboarding flow slipped to Q4 as team fixed 150+ Salesforce integration bugs.",
+              "value": "150 tickets"
+            },
+            {
+              "label": "Q4 Priority",
+              "body": "Ship API v2 GA and reduce onboarding time from 14 to 5 days, targeting 20% higher conversion.",
+              "value": "20% target"
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "chart",
+        "content": {
+          "kicker": "Q3 2024 Quarterly Business Review",
+          "title": "Customer Churn Accelerated in SMB Segment - Net Negative Events Outweigh Expansion",
+          "chart": "line",
+          "labels": [
+            "July",
+            "August",
+            "September"
+          ],
+          "values": [
+            1.6,
+            1.9,
+            2.0
+          ],
+          "caption": "Source: Internal churn data, Q3 2024."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "bento",
+        "content": {
+          "kicker": "Q3 2024 Review",
+          "title": "Wins & Misses: AI Launch and Enterprise Deal Win Offset by Churn and Integration Issues",
+          "tiles": [
+            {
+              "icon": "rocket",
+              "title": "AI Recommendation Engine Launch",
+              "body": "Achieved 4.5/5 CSAT and 90% of pilot customers upgraded within first month."
+            },
+            {
+              "icon": "globe",
+              "title": "GlobalCorp Enterprise Deal",
+              "body": "Closed $1.2M ARR, 3-year contract with 500 users, our largest single customer ever."
+            },
+            {
+              "icon": "clock",
+              "title": "Support Response Time Improvement",
+              "body": "First-response time slashed from 6 hours to 2 hours after hiring 3 new agents in August."
+            },
+            {
+              "icon": "bar",
+              "title": "Net Revenue Retention Dips Below 100%",
+              "body": "Three enterprise accounts downgraded and expansion revenue fell short, dropping NRR below 100% for the first time."
+            },
+            {
+              "icon": "x",
+              "title": "Salesforce Integration Bugs",
+              "body": "Bugs caused 200+ support tickets and delayed onboarding for over 50 new customers in September."
+            },
+            {
+              "icon": "target",
+              "title": "Q3 Pipeline Generation Lag",
+              "body": "August pipeline generation fell 9% month-over-month due to marketing campaign delays, requiring recovery in Q4."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Risk Spotlight",
+          "title": "Top Risks: The Visible Challenges Mask a Deeper Capacity & Competitive Threat",
+          "diagram": "iceberg",
+          "items": [
+            {
+              "label": "Churn Uptick",
+              "body": "Q3 churn increased; tactical fixes underway.",
+              "value": ""
+            },
+            {
+              "label": "Salesforce Integration",
+              "body": "Integration pains causing friction; engaging specialized partner.",
+              "value": ""
+            },
+            {
+              "label": "Elongated Sales Cycles",
+              "body": "Sales cycles lengthening; team implementing process improvements.",
+              "value": ""
+            },
+            {
+              "label": "SpeedAI Competitor",
+              "body": "New competitor at 30% lower price; monitoring win rates.",
+              "value": ""
+            },
+            {
+              "label": "Engineering Burnout",
+              "body": "Burnout up 20% with 2 departures; 3 new engineers hired for Oct start.",
+              "value": "20%"
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "timeline",
+        "content": {
+          "kicker": "Q4 2024",
+          "title": "Four Critical Milestones to Hit $28M ARR by Year-End",
+          "events": [
+            {
+              "date": "Oct 31",
+              "title": "Ship API v2 GA",
+              "body": "Unblock 15+ deals worth $2M ARR in Q4 pipeline."
+            },
+            {
+              "date": "Nov 30",
+              "title": "Recover NRR to 102%",
+              "body": "Reduce SMB churn 20% through targeted pricing tiers and onboarding improvements."
+            },
+            {
+              "date": "Dec 15",
+              "title": "Rebuild Pipeline to $15M",
+              "body": "Reach $15M pipeline from $10M via ABM campaigns and hiring 2 SDRs."
+            },
+            {
+              "date": "Q4",
+              "title": "Achieve Employee Satisfaction >4.0",
+              "body": "Implement flexible hours and reduce meeting load by 30% to improve from current 3.2."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "cta",
+        "content": {
+          "kicker": "Call to Action",
+          "title": "Approve Additional Headcount Investment to Accelerate NRR Recovery",
+          "subtitle": "Request approval for three new customer success managers ($240K) to reduce churn in SMB, $100K for a Salesforce integration partner to clear 200+ backlog tickets, and $50K for competitive intelligence to counter SpeedAI, targeting $28M ARR and 102% NRR by Q4 end.",
+          "button": "Approve Investment"
+        },
+        "notes": "",
+        "design": {}
+      }
+    ]
+  }
+}

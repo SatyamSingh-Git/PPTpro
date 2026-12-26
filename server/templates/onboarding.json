@@ -1,0 +1,344 @@
+{
+  "id": "onboarding",
+  "name": "New-hire onboarding",
+  "description": "Welcome new teammates",
+  "theme_key": "mint",
+  "deck": {
+    "version": 1,
+    "title": "Your Journey Starts Here - Onboarding at [Company]",
+    "subtitle": "An essential guide to your first 90 days, our culture, and how to thrive.",
+    "author": "Onboarding Team",
+    "theme_key": "mint",
+    "brand": null,
+    "slides": [
+      {
+        "archetype": "cover",
+        "content": {
+          "kicker": "Day 1",
+          "title": "Welcome to [Company] - We're glad you're here",
+          "subtitle": "You join 500+ colleagues building a platform that processes 1 billion events per day; your onboarding buddy (assigned by end of day 1) and customized learning plan are ready, and your first-day desk setup - laptop in IT, Slack invites, and Notion onboarding hub - is fully prepared.",
+          "footer": "Your journey starts here."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "Our mission and values guide every decision we make.",
+          "subtitle": "We exist to make complex systems simple for every team, serving 2,000+ customers. Our values: customer obsession (NPS > 70), bias for action (< 2-day response), ownership (no handoff gaps), and learn fast (10% time for experiments). Every quarter, you write a self-assessment tied to one value."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "process",
+        "content": {
+          "kicker": "Our Rhythm",
+          "title": "Ship in two-week cycles with daily syncs",
+          "steps": [
+            {
+              "title": "Sprint Planning",
+              "body": "Every other Monday, the team maps out the next two-week sprint, breaks work into Jira tickets, and reviews a shared roadmap board that surfaces all team dependencies."
+            },
+            {
+              "title": "Daily Standup",
+              "body": "Each morning at 9:30 AM, we gather for a 15-minute standup where each person answers what they did yesterday, what they will do today, and any blockers."
+            },
+            {
+              "title": "Code Review",
+              "body": "Every pull request requires at least one code review before merge, with a target average turnaround of four hours from submission."
+            },
+            {
+              "title": "Sprint Retrospective",
+              "body": "On alternating Fridays, we run a retrospective to inspect our process and identify concrete improvements for the next two-week cycle."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Organizational Chart",
+          "title": "Meet the leadership and your engineering teams",
+          "diagram": "org",
+          "items": [
+            {
+              "label": "CEO",
+              "body": "Chief Executive Officer",
+              "value": "",
+              "parent": -1
+            },
+            {
+              "label": "VP Engineering",
+              "body": "Leads Engineering division",
+              "value": "",
+              "parent": 0
+            },
+            {
+              "label": "VP Product",
+              "body": "Leads Product division",
+              "value": "",
+              "parent": 0
+            },
+            {
+              "label": "VP Sales",
+              "body": "Leads Sales division",
+              "value": "",
+              "parent": 0
+            },
+            {
+              "label": "VP Marketing",
+              "body": "Leads Marketing division",
+              "value": "",
+              "parent": 0
+            },
+            {
+              "label": "VP Operations",
+              "body": "Leads Operations division",
+              "value": "",
+              "parent": 0
+            },
+            {
+              "label": "Platform Team",
+              "body": "6-10 engineers building core platform",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "API Team",
+              "body": "6-10 engineers owning API layer",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "Data Team",
+              "body": "6-10 engineers managing data pipelines",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "Mobile Team",
+              "body": "6-10 engineers crafting mobile apps",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "QA Team",
+              "body": "6-10 engineers ensuring quality",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "Infrastructure Team",
+              "body": "6-10 engineers maintaining cloud infra",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "Security Team",
+              "body": "6-10 engineers protecting assets",
+              "value": "",
+              "parent": 1
+            },
+            {
+              "label": "DevOps Team",
+              "body": "6-10 engineers enabling CI/CD",
+              "value": "",
+              "parent": 1
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "timeline",
+        "content": {
+          "kicker": "Onboarding Milestones",
+          "title": "From Orientation to Owning a Feature in 90 Days",
+          "events": [
+            {
+              "date": "30 Days",
+              "title": "Get Settled & Learn the Basics",
+              "body": "Complete onboarding modules (Slack, Notion, Git basics), meet your team, set up dev environment, and establish weekly 1:1s with your manager."
+            },
+            {
+              "date": "60 Days",
+              "title": "Contribute & Collaborate",
+              "body": "Ship a small bug fix or project, attend a design review, and present what you've learned to the team."
+            },
+            {
+              "date": "90 Days",
+              "title": "Own a Feature End-to-End",
+              "body": "Spec, code, and deploy a small feature independently, and join on-call rotation with a buddy for your first week."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "bento",
+        "content": {
+          "kicker": "Essential Tools",
+          "title": "Master seven apps that power your daily work",
+          "tiles": [
+            {
+              "icon": "zap",
+              "title": "Slack",
+              "body": "Primary communication hub where you'll use channels such as #general, #engineering, #proj-[name], and #help for quick coordination and support."
+            },
+            {
+              "icon": "layers",
+              "title": "Notion",
+              "body": "Central knowledge base hosting the onboarding hub, meeting notes, team wikis, and every engineering specification you'll need to reference."
+            },
+            {
+              "icon": "target",
+              "title": "Jira",
+              "body": "Task tracking system where epics, stories, and bugs are organized into sprint boards so you can see what's in progress and what's next."
+            },
+            {
+              "icon": "code",
+              "title": "GitHub",
+              "body": "Code repository and collaboration platform where you'll submit pull requests and review CI/CD pipelines powered by GitHub Actions."
+            },
+            {
+              "icon": "eye",
+              "title": "Zoom / Google Meet",
+              "body": "Video call tool for all internal meetings, which default to 25-minute slots to keep conversations focused and efficient."
+            },
+            {
+              "icon": "lock",
+              "title": "1Password",
+              "body": "Shared team vaults that store credentials, API keys, and secrets so you never need to ask for a password again."
+            },
+            {
+              "icon": "shield",
+              "title": "Okta",
+              "body": "Single sign-on portal that automatically provisions access to over 20 SaaS tools, letting you log in once and use everything."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Week 1",
+          "title": "Your Support Network",
+          "diagram": "hub",
+          "dir": "out",
+          "items": [
+            {
+              "label": "Manager",
+              "body": "Schedule weekly 1:1 via Calendly for career growth and project prioritization.",
+              "value": ""
+            },
+            {
+              "label": "Onboarding Buddy",
+              "body": "Ask day-to-day questions, learn codebase, and get culture tips in weekly meetings for first 60 days.",
+              "value": ""
+            },
+            {
+              "label": "People Ops (Jen)",
+              "body": "Contact via Slack @people-ops for benefits, PTO, and payroll issues.",
+              "value": ""
+            },
+            {
+              "label": "IT Support",
+              "body": "Submit a ticket via #it-help or the portal for laptop, software, or Okta issues.",
+              "value": ""
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "bento",
+        "content": {
+          "kicker": "Beyond Salary",
+          "title": "Benefits & Perks That Support Your Life",
+          "tiles": [
+            {
+              "icon": "clock",
+              "title": "Unlimited PTO",
+              "body": "Take at least 15 days per year, with manager approval needed for any stretch of 5 or more consecutive days."
+            },
+            {
+              "icon": "chart",
+              "title": "401(k) Match",
+              "body": "Company matches 100% of your first 4% contribution, fully vested from your first day."
+            },
+            {
+              "icon": "shield",
+              "title": "Health Coverage",
+              "body": "Choose from multiple carriers with a $0 deductible plan option for medical, dental, and vision."
+            },
+            {
+              "icon": "wand",
+              "title": "Learning Stipend",
+              "body": "Use $1,500 per year for courses, conferences, or books, after pre-approval from People Ops."
+            },
+            {
+              "icon": "sparkles",
+              "title": "Annual Bonus",
+              "body": "Earn up to 10% of your base salary based on company performance, paid each March."
+            },
+            {
+              "icon": "heart",
+              "title": "Everyday Perks",
+              "body": "Enjoy catered lunches every Tuesday and Thursday, a $50 monthly gym reimbursement, and quarterly team socials."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Support Channels",
+          "title": "Find Help Above and Below the Surface",
+          "diagram": "iceberg",
+          "items": [
+            {
+              "label": "Immediate Help",
+              "body": "Slack #help, Notion FAQ, IT portal respond within 1 hour. If stuck >30 min, escalate to #help - no silent thrashing.",
+              "value": ""
+            },
+            {
+              "label": "Peer & Manager Support",
+              "body": "Senior engineers in #engineering, manager's weekly office hours.",
+              "value": ""
+            },
+            {
+              "label": "Long-Term Development",
+              "body": "Peer learning group Thurs 3 PM, mentorship program after 90 days.",
+              "value": ""
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "cta",
+        "content": {
+          "kicker": "First Action",
+          "title": "Complete your onboarding checklist by end of day 2",
+          "subtitle": "Open Notion → 'Onboarding Hub' → complete Day 1 checklist: sign up for 1Password, set up local dev environment, install Slack and Zoom; then book your 15-min welcome 1:1 with your manager using the template in Notion; stop by People Ops desk (room 201) between 10-11 AM tomorrow for your badge and swag bag; and finally, mute all Slack channels except #general and your team channels before your first standup at 9:30 AM sharp.",
+          "button": "Open Notion and Begin"
+        },
+        "notes": "",
+        "design": {}
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+# DeckForge web app — Python deps (all already present in this environment)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-pptx>=1.0
+python-docx>=1.0  # Word export for Coach reports (Q&A / audience)
+python-multipart>=0.0.6   # PPTX file upload (import)
+Pillow>=10.0      # screenshot colour analysis for brand-DNA extraction
+pydantic>=2.0
+anthropic>=0.50   # optional — only used when ANTHROPIC_API_KEY is set

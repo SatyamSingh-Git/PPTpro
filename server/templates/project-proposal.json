@@ -1,0 +1,200 @@
+{
+  "id": "project-proposal",
+  "name": "Project proposal",
+  "description": "Get a decision approved",
+  "theme_key": "slate",
+  "deck": {
+    "version": 1,
+    "title": "Project Proposal: Migration from Monolith to Microservices",
+    "subtitle": "A Phased, Cost-Effective Strategy for Scalability and Speed",
+    "author": "Deck Architect",
+    "theme_key": "slate",
+    "brand": null,
+    "slides": [
+      {
+        "archetype": "cover",
+        "content": {
+          "kicker": "Project Proposal",
+          "title": "Phased Migration to Microservices to Reduce Technical Debt and Accelerate Delivery",
+          "subtitle": "Requesting approval for a $1.2M pilot phase and cross-functional team to replace a monolith that causes 40% slower feature delivery and ~$500K in annual maintenance overhead.",
+          "footer": "Confidential - For Stakeholder Review"
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "Our monolith adds 40% delivery lag, 30% more defects, and $500K overhead annually",
+          "subtitle": "These metrics underscore the urgency of migrating to microservices to restore velocity, reliability, and cost control."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "We will refactor incrementally using the strangler fig pattern, starting with the order management service",
+          "subtitle": "We incrementally build new microservices alongside the monolith, route traffic gradually through Kong, gain observability with Istio, enable async communication via Kafka, and validate each cutover with a 3-month parallel run before decommissioning the old module."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Target Architecture",
+          "title": "Establish a Scalable Microservices Architecture with Clear Separation",
+          "diagram": "layers",
+          "items": [
+            {
+              "label": "API Gateway (Kong)",
+              "body": "Routes all external and internal requests, enforces rate limits, and authenticates clients.",
+              "value": "Layer 1"
+            },
+            {
+              "label": "Event Bus (Kafka)",
+              "body": "Enables asynchronous communication between bounded contexts, e.g., Order placed triggers Inventory and Notification.",
+              "value": "Layer 2"
+            },
+            {
+              "label": "Bounded Contexts (3 contexts, 12 services)",
+              "body": "Order Fulfillment (Order, Inventory, Shipping), Customer Management (Profile, Notification, Auth), Platform (Payment, Product, Analytics) - each service with its own database (PostgreSQL sharded or DynamoDB) for data isolation.",
+              "value": "Layer 3"
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "section",
+        "content": {
+          "num": "01",
+          "title": "We Will Execute in 4 Phases Over 18 Months with Clear Milestones and a Production Cutover at Month 6",
+          "subtitle": "Phase 1 (months 1-4, $1.2M) pilots Order Management in parallel; Phase 2 (months 5-12, $800K) extends to Inventory and Payment with an event bus; Phase 3 (months 13-16, $300K) migrates Customer Profile and Notification; Phase 4 (months 17-18, $100K) decommissions the monolith and optimizes performance."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "timeline",
+        "content": {
+          "kicker": "Migration Timeline",
+          "title": "Four-Phase Rollout: Order, Inventory, User, and Full Decommission",
+          "events": [
+            {
+              "date": "Q2 2025",
+              "title": "Order Service Launch",
+              "body": "Order Management service goes live in production, running in parallel with the monolith."
+            },
+            {
+              "date": "Q3 2025",
+              "title": "Inventory & Payment Extraction",
+              "body": "Inventory and Payment services are extracted, and the event bus becomes operational for inter-service communication."
+            },
+            {
+              "date": "Q1 2026",
+              "title": "User & Notification Migration",
+              "body": "Customer Profile and Notification services are migrated, and the monolith order module is retired."
+            },
+            {
+              "date": "Q3 2026",
+              "title": "Legacy Decommission",
+              "body": "All monolith modules are decommissioned, marking migration completion and the start of steady-state operations."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "bento",
+        "content": {
+          "kicker": "Resource Requirements",
+          "title": "We Require a Cross-Functional Team of 15 and $2.4M to Execute the Migration",
+          "tiles": [
+            {
+              "icon": "users",
+              "title": "Core Engineering Team",
+              "body": "5 Java/Kotlin backend developers, 3 DevOps engineers (Kubernetes, CI/CD), and 2 QA automation engineers provide the technical execution capacity for the migration."
+            },
+            {
+              "icon": "target",
+              "title": "Supporting & Governance Roles",
+              "body": "2 product managers manage backlog and stakeholder coordination, 1 solution architect ensures design governance, 1 DBA leads database migration, and 1 security engineer integrates zero-trust."
+            },
+            {
+              "icon": "bar",
+              "title": "Total Investment: $2.4M",
+              "body": "Phase 1 ($1.2M) covers staff, infrastructure, and $350K external consultancy for microservices and event bus expertise; Phase 2 ($800K), Phase 3 ($300K), and Phase 4 ($100K) fund subsequent rollout and optimization."
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "diagram",
+        "content": {
+          "kicker": "Risk Landscape",
+          "title": "Proactive Mitigation Builds Confidence Against Both Visible and Hidden Risks",
+          "diagram": "iceberg",
+          "items": [
+            {
+              "label": "Data Migration Complexity",
+              "body": "Mitigated by blue-green database switch with rollback scripts and a read-only replica pilot.",
+              "value": ""
+            },
+            {
+              "label": "Breaking Changes (API Redesign)",
+              "body": "Mitigated by semantic versioning, parallel deployment, and consumer-driven contract tests.",
+              "value": ""
+            },
+            {
+              "label": "Skills Gap (Distributed Systems)",
+              "body": "Mitigated by a 2-week internal training sprint with pair programming from consultants in Phase 1.",
+              "value": ""
+            },
+            {
+              "label": "Scope Creep (Other Modules)",
+              "body": "Mitigated by strict phase gates requiring executive steering committee approval for any additional services.",
+              "value": ""
+            },
+            {
+              "label": "Performance Degradation (Cutover)",
+              "body": "Mitigated by load testing at 2x peak traffic before each cutover and circuit breakers for failing services.",
+              "value": ""
+            }
+          ]
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "stat",
+        "content": {
+          "kicker": "Expected Benefits",
+          "value": "$300K",
+          "context": "annual operational savings",
+          "caption": "Microservices enable independent deployability, reducing feature lead time by 30% (from 5 to 3.5 weeks), deployment failures by 50% (from 30% to 15%), and outage impact radius by 60% (from full system to ~20% of services), saving $300K annually in infrastructure, incident, and maintenance costs."
+        },
+        "notes": "",
+        "design": {}
+      },
+      {
+        "archetype": "cta",
+        "content": {
+          "kicker": "Decision Required",
+          "title": "Approve the $1.2M Pilot Phase and Authorize Team Formation by March 15",
+          "subtitle": "Release $1.2M from the technology transformation budget for Phase 1, form the 15-person cross-functional team (internal transfers + external hires) by March 15, and confirm governance: monthly steering committee reviews with phase-end go/no-go gates. Supporting document: detailed 12-page project charter with risk register and vendor proposals.",
+          "button": "Confirm Approval"
+        },
+        "notes": "",
+        "design": {}
+      }
+    ]
+  }
+}
