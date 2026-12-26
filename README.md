@@ -4,6 +4,7 @@
 
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![No build step](https://img.shields.io/badge/frontend-no%20build%20step-7C5CFF)
 
 Describe a deck and DeckForge plans it, writes it and designs it. Edit it in the
@@ -114,3 +115,7 @@ build.py      Builds the sample deck from the command line
 ## Contributing
 
 Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+DeckForge is available under the [MIT License](LICENSE).
