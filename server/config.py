@@ -1,8 +1,8 @@
 """
-Config & secrets loading (kept inside e:\\PPT).
+Config & secrets loading.
 
 Loads a local `.env` file so API keys never have to live in the shell. Looks for
-`e:\\PPT\\.env` first, then `e:\\PPT\\server\\.env`. Values already present in the
+`.env` in the project root first, then `server/.env`. Values already present in the
 real environment win (we only fill what's missing).
 
 No external dependency (python-dotenv) — a 6-line parser is enough.

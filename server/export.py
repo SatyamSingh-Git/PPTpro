@@ -5,7 +5,7 @@ headless-Chrome path lifted from build.py with its hard-won quirk fixes
 (isolated --user-data-dir, old --headless, filters disabled in print CSS —
 build-plan failure #10).
 
-Outputs are written under server/data/exports — inside e:\\PPT only.
+Outputs are written under server/data/exports.
 """
 from __future__ import annotations
 

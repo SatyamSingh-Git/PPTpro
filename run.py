@@ -5,9 +5,9 @@ DeckForge launcher.
   python run.py            # http://127.0.0.1:8000
   python run.py --port 9000
 
-Everything (code, data, exports) stays inside e:\\PPT.
-Set ANTHROPIC_API_KEY in your environment for Claude-quality generation;
-without it, the built-in deterministic generator is used.
+Decks and exports are stored under server/data.
+Add a provider key to .env for AI generation; without one, the built-in
+deterministic generator is used.
 """
 from __future__ import annotations
 

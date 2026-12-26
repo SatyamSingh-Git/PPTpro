@@ -4,7 +4,7 @@ DeckForge API + static host (Phase 0/1/2).
 Wraps the deckforge render core, the IR contract, the deck store and the AI
 orchestrator behind one HTTP API, and serves the web editor from /.
 
-Run:  python run.py        (from e:\\PPT)   →   http://127.0.0.1:8000
+Run:  python run.py   →   http://127.0.0.1:8000
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ from pydantic import BaseModel  # noqa: E402
 
 from config import load_env  # noqa: E402
 
-load_env()  # pull API keys from e:\PPT\.env before the orchestrator reads them
+load_env()  # pull API keys from .env before the orchestrator reads them
 
 from deckforge import get_theme, list_themes  # noqa: E402
 import branding  # noqa: E402

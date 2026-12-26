@@ -1,10 +1,10 @@
-# DeckForge — Feature Guide
+# Feature guide
 
-The complete capability map, kept current. (Roadmap & history: `ROADMAP.md` · design canon: `PLAYBOOK.md`.)
+Everything the studio can do, grouped by task. Features marked as AI need a
+[configured provider](configuration.md). For how it fits together, see the
+[architecture guide](architecture.md).
 
-**The moat:** one typed Intent-IR → two renderers — pixel-perfect HTML (prints to PDF) **and a fully-editable
-native .pptx** (nothing flattened, every chart/shape/table stays a real PowerPoint object). Everything below
-flows through that pipe.
+![DeckForge home screen](images/home.png)
 
 ---
 
@@ -13,7 +13,7 @@ flows through that pipe.
 | Way | How | Notes |
 |---|---|---|
 | **Prompt → deck** | Home: describe it → Generate | Audience, detail (concise/standard/comprehensive), slide count; live **streamed progress** (real stages, per-slide "Writing 7/12 — …") |
-| **Content review (default)** | Click Generate → review gate | **On by default** (uncheck "Review content first" to one-shot). After Generate, a Gamma-style modal shows **every slide's title + the bullet points it will cover** — edit any of it, change the layout, add/reorder/remove slides — then **Generate** writes the deck (or **Cancel**). Nothing is written until you accept; the cheap architect plan steers the expensive writers. |
+| **Content review (default)** | Click Generate → review gate | **On by default** (uncheck "Review content first" to one-shot). After Generate, a review window shows **every slide's title + the bullet points it will cover** — edit any of it, change the layout, add/reorder/remove slides — then **Generate** writes the deck (or **Cancel**). Nothing is written until you accept; the cheap architect plan steers the expensive writers. |
 | **Research the web** | Toggle **Research the web** | Keyless DuckDuckGo+Wikipedia (or Tavily/Brave/Serper/Bing keys); cites `Source: [n]`, builds a References slide. **Deep mode** = DeepSeek drives the search itself. **Generate from web** writes a cited brief into your prompt box first |
 | **AI: deck from anything** | Home button | Paste a URL, job posting, README, report or notes — type is detected, deck is faithful + cited |
 | **Import** | PPTX / URL / text | PPTX round-trip with optional "Restructure with AI"; re-export stays editable |
@@ -103,7 +103,7 @@ flows through that pipe.
   `models`/`pull`), `/api/deck-templates/*` (from-pptx / list / apply).
 - **Visual regression harness**: `python tools/visreg.py run` (84 baseline screenshots: 21 archetypes ×
   4 formats; `--baseline` to re-baseline after intentional visual changes).
-- Atomic JSON store with optimistic concurrency (multi-tab safe); SSRF-guarded fetching everywhere.
+- Atomic JSON store with optimistic concurrency (multi-tab safe); fetches of user-supplied URLs refuse private and local addresses.
 - **BYO-provider LLM router** — DeepSeek (default), OpenAI, OpenRouter, Groq, Together, Mistral, Fireworks,
   xAI, **Ollama / LM Studio** (local), or any custom OpenAI-compatible endpoint, plus Anthropic; one uniform
   call path. Force with `DECKFORGE_PROVIDER`; per-provider `<PROV>_API_KEY` / `<PROV>_BASE_URL` /

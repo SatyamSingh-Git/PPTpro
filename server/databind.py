@@ -2,7 +2,7 @@
 Phase 5 — Data binding (the "your data" half of trust).
 
 A chart can carry a `bind` spec; at render/export time the numbers are COMPUTED
-from a stored dataset — never authored by the model (BUILD_PLAN failure #1). The
+from a stored dataset — never authored by the model. The
 chart also gets an automatic "Source: <dataset>" citation.
 
   bind = {
@@ -11,7 +11,7 @@ chart also gets an automatic "Source: <dataset>" citation.
     "sort": "none|asc|desc", "limit": 12
   }
 
-Datasets are CSV uploaded into server/data/datasets (inside e:\\PPT). This is the
+Datasets are CSV uploaded into server/data/datasets. This is the
 local stand-in for the Sheets/DB/API connectors in the full plan; the binding
 contract is identical, so adding a connector later only changes the loader.
 """

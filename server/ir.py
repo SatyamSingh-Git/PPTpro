@@ -1,7 +1,7 @@
 """
 DeckForge Intent IR — the versioned contract (Phase 0).
 
-This is the architectural keystone from BUILD_PLAN.md: a single typed Slide-JSON
+This is the architectural keystone: a single typed Slide-JSON
 that *everything imports into and renders out of*. It is intentionally a thin,
 permissive-but-validated envelope around the existing `deckforge` engine so the
 two renderers (HTML + editable PPTX) keep working unchanged.

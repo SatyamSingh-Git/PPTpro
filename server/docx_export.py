@@ -3,7 +3,7 @@ DOCX export for Coach reports (Q&A / objections / audience simulation).
 
 A properly formatted Word document — title, section headings, bold questions,
 indented answers, bullet lists — built with python-docx. Files land in
-server/data/exports (inside e:\\PPT).
+server/data/exports.
 """
 from __future__ import annotations
 

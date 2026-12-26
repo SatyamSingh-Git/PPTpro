@@ -1,7 +1,6 @@
-# DeckForge — Backlog (deferred improvements)
+# Backlog
 
-Things we've decided to do **later** (after the tool is live), captured so they
-aren't lost. Newest at top.
+Known issues and planned improvements, newest first.
 
 ---
 
@@ -46,7 +45,7 @@ UTF-8** (verified — `\xe2\x82\xb9` present, no mojibake), so the corruption is
 **Requested:** 2026-05-29.
 
 **What:** The no-LLM fallback generator in
-[`server/orchestrator.py`](server/orchestrator.py) (`_generate_deterministic`)
+[`server/orchestrator.py`](../server/orchestrator.py) (`_generate_deterministic`)
 currently builds a fixed narrative arc from keyword extraction. It always works
 and is free/instant, but it doesn't really *understand* the topic and reuses the
 same layout sequence every time.

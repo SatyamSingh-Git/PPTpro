@@ -1,7 +1,7 @@
 """
 Phase 4 — the quality loop: critic panel + scoring + auto-repair.
 
-This is where "luckily good" becomes "consistently good" (BUILD_PLAN Part B4).
+This is where "luckily good" becomes "consistently good".
 Two halves:
 
   * critique(deck)  — five critics (narrative / design / data / density / a11y)

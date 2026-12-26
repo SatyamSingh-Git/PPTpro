@@ -233,7 +233,7 @@ Rules:
 #     pass: a malformed visual is fixed in place instead of silently collapsing
 #     to a plain fallback — which is what used to quietly lower the quality bar.
 # ---------------------------------------------------------------------------
-# Compact design-taste rules (PLAYBOOK.md distilled) so output is COMPOSED, not
+# Compact design-taste rules (docs/design-playbook.md distilled) so output is COMPOSED, not
 # just structurally valid. Kept short to respect the DeepSeek token budget.
 #
 # IMPORTANT: the word budget is DETAIL-AWARE. A flat "<=12 words / never pad" cap

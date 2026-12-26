@@ -1,6 +1,6 @@
-# DeckForge Design Playbook
+# Design playbook
 
-The taste layer. Distilled (in our own words) from established presentation +
+The design rules behind generated slides. Distilled (in our own words) from established presentation +
 UI design canon — Refactoring UI, Slidedocs, Presentation Zen, Swiss/editorial
 typography, and the UI/UX Pro Max skill's style taxonomy (MIT, nextlevelbuilder).
 This is the source of truth for the prompt snippets in `server/agents.py` and the

@@ -3,7 +3,7 @@
 // Three screens (Home / Editor / Present) over ONE Intent-IR deck object.
 // Every edit mutates state.deck → autosave + live re-render through the same
 // engine that exports. All existing backend features are wired into the panel
-// that the UI_SPEC assigns them.
+// that docs/ui-spec.md assigns them.
 // ============================================================================
 import { FIELD_SPECS, fieldEditor, setFormReload } from "/forms.js";
 
@@ -3114,7 +3114,7 @@ function openSettings(){
     st.model ? el("div", { class:"bd-row" }, ic("memory", "text-secondary"), el("span", { class:"bd-row-name" }, "Model"), el("b", {}, st.model)) : null,
     el("div", { class:"bd-row" }, ic("tag", "text-secondary"), el("span", { class:"bd-row-name" }, "Version"), el("b", {}, st.version || "—")),
     el("p", { style:"font-size:12.5px;color:var(--on-variant);line-height:1.6;margin:10px 0" },
-      st.llm ? "AI generation is active. Detailed decks can take 1–2 minutes." : "Running the built-in deterministic generator. Add an API key to e:\\PPT\\.env and restart to enable AI generation."),
+      st.llm ? "AI generation is active. Detailed decks can take 1–2 minutes." : "Running the built-in deterministic generator. Add an API key to .env in the project folder and restart to enable AI generation."),
     el("div", { class:"sec-title" }, "AI providers"),
     el("p", { style:"font-size:11.5px;color:var(--on-variant);line-height:1.55;margin:0 0 6px" },
       "Bring your own provider. The active one is auto-selected, or force it with DECKFORGE_PROVIDER and set <PROV>_API_KEY in .env (restart to apply)."),

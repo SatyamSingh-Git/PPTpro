@@ -2,11 +2,11 @@
 Deck persistence — JSON files on disk (Phase 0/1).
 
 A deliberately simple, dependency-free store so the tool runs with zero infra.
-In the full architecture (BUILD_PLAN Part C) this is Postgres JSONB; the
+The
 interface here is intentionally narrow (list/get/save/delete) so swapping the
 backend later touches only this file.
 
-All data stays inside e:\\PPT\\server\\data — nothing is written outside PPT.
+All data stays under server/data.
 """
 from __future__ import annotations
 

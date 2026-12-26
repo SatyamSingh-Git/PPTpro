@@ -1,4 +1,4 @@
-# DeckForge web app — Python deps (all already present in this environment)
+# DeckForge web app — Python dependencies
 fastapi>=0.115
 uvicorn[standard]>=0.30
 python-pptx>=1.0

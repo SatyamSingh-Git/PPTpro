@@ -4,7 +4,7 @@ Design-token system for DeckForge.
 Encodes the industry-standard, research-backed design rules as deterministic
 tokens so every generated slide is consistent and on-brand:
 
-  - 73 curated palettes (bg / surface / text / muted / primary / secondary)
+  - 76 curated palettes (bg / surface / text / muted / primary / secondary)
   - composable visual style profiles (background / cards / headings / kicker)
   - premium Google Font pairings + safe system fallbacks for editable PPTX
   - a modular type scale (Major Third / Perfect Fourth)

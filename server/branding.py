@@ -7,7 +7,7 @@ Phase 5 — Brand kits & brand-DNA ingestion (the "your brand" half of trust).
   * ingest_url(url)    — pull a brand's DNA (accent colours + fonts + wordmark)
     from a public web page. Hard SSRF-guarded (no internal hosts), size/time
     capped, treats fetched content as data only.
-  * brand store        — JSON brand kits under server/data/brands (inside e:\\PPT).
+  * brand store        — JSON brand kits under server/data/brands.
   * brand_recolor(deck)— recolour chart series/segments to the brand palette so
     data-viz is on-brand too.
 

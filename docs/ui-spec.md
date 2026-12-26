@@ -1,4 +1,7 @@
-# DeckForge — UI Specification (for the designer)
+# UI specification
+
+*The original design brief for the studio, kept for reference. The shipped interface may differ.
+The matching mockups are in [`UI/`](../UI/).*
 
 > **Why this redesign:** today every capability (generate, import, theme, brand,
 > data, quality, transform, coach, present, history, export, save) is a top-level
